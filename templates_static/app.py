@@ -59,5 +59,19 @@ async def logout():
     logout_url = await auth0.logout(options, g.store_options)
     return redirect(logout_url)
 
+@app.route('/protected')
+async def protect():
+    print("Attemptying to access protected page")
+    user = await auth0.get_user(store_options=g.store_options)
+    print("Getting user: ",user)
+    if user is None:
+        print("No user found: redirecting to login page ")
+        """Redirect to Auth0 login"""
+        authorization_url = await auth0.start_interactive_login({}, g.store_options)
+        return redirect(authorization_url)    
+    print("User found, authorization confirmed")
+
+    return render_template('protected.html')
+
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
