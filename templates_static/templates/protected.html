@@ -7,7 +7,17 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Welcome to the protected page</h1>
-    <p>This is a authentication test to ensure only authorized users can view this page</p>
+    <div>
+        <h1>Welcome to the protected page</h1>
+        <br>
+        <p>This is a authentication test to ensure only authorized users can view this page</p>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="actions">
+        <a href="/" class="button">Back to Home</a>
+        <a href="/logout" class="button logout">Log Out</a>
+    </div>
 </body>
 </html>
